@@ -155,7 +155,7 @@ const app=document.getElementById("app"),nav=document.getElementById("nav");
 const yn=v=>v?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`;
 let all="";
 for(const x of days){
- nav.innerHTML+=`<a href="#d${x.n}" data-open="d${x.n}">Day ${x.n}</a>`;
+ nav.innerHTML+=`<a href="#d${x.n}" data-open="d${x.n}">${x.n<=6?(25+x.n)+" Dec":(x.n-6)+" Jan"}</a>`;
  let h=`<details class="day" id="d${x.n}"><summary><span class="dn">Day ${x.n} · ${x.d}</span><span class="dt">${x.t}</span><span class="chips">${x.stops.slice(0,5).map(s=>`<i>${s.name.replace(/ \(.*\)/,"")}</i>`).join("")}${x.stops.length>5?`<i>+${x.stops.length-5}</i>`:""}</span></summary><div class="body">`;
  h+=`<div class="meta"><b>Km/ore:</b> ${x.km}</div><div class="meta"><b>Hotel:</b> ${x.hotel}</div>`;
  if(x.lunch)h+=`<div class="meta"><b>Pranzo:</b> ${x.lunch}</div>`;
