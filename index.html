@@ -45,7 +45,7 @@ details.map summary{cursor:pointer;color:var(--acc);margin:.4rem 0}
 <main id="app"></main>
 <footer>
 Descrizioni sintetiche e riscritte; per approfondimenti vedi <a href="https://www.islandafacile.it" target="_blank" rel="noopener">islandafacile.it</a>.<br>
-Bagni/bar: dove indicato "fonte: Islanda Facile" i dati arrivano da lì, altrimenti sono stime. Foto da Wikipedia/Wikimedia Commons. In inverno molti servizi sono chiusi o a orario ridotto, verifica prima di partire.
+Bagni/bar: mostrati solo dove Islanda Facile li indica. Foto da Wikipedia/Wikimedia Commons. In inverno molti servizi sono chiusi o a orario ridotto, verifica prima di partire.
 </footer>
 <script>
 const Y="✅", N="❌";
@@ -125,6 +125,9 @@ const days=[
 const PHOTO={"Ytri Tunga":"Ytri Tunga seals","Búðakirkja (Chiesa Nera)":"Búðakirkja","Arnarstapi":"Arnarstapi Snæfellsnes","Lóndrangar":"Lóndrangar","Djúpalónssandur":"Djúpalónssandur","Kirkjufellsfoss e Kirkjufell":"Kirkjufell","Grundarfoss":"Grundarfjörður","Þingvellir":"Þingvellir National Park","Geysir e Strokkur":"Geysir","Gullfoss":"Gullfoss","Seljalandsfoss":"Seljalandsfoss","Gljúfrabúi":"Gljúfrabúi","Skógafoss":"Skógafoss","Dyrhólaey":"Dyrhólaey","Reynisfjara":"Reynisfjara","Diamond Beach":"Diamond Beach Iceland","Jökulsárlón":"Jökulsárlón","Fjaðrárgljúfur (opzionale)":"Fjaðrárgljúfur","Fjallsárlón (opzionale)":"Fjallsárlón","Hveragerði":"Hveragerði","Kerið":"Kerið","Seltún (opzionale)":"Krýsuvík Seltún","Sky Lagoon":"Sky Lagoon","Blue Lagoon":"Blue Lagoon Iceland","Secret Lagoon (Flúðir)":"Secret Lagoon Flúðir","Laugarás Lagoon":"Laugarás Lagoon","Centro di Reykjavík":"Reykjavík","Whale watching (Reykjavík)":"whale watching Reykjavík","Visita della città al mattino":"Nyhavn","Faro di Grotta (Reykjanesbær)":"Garðskagi Lighthouse","Pub Lemmy":"Reykjanesbær"};
 const MAP={"Búðakirkja (Chiesa Nera)":"Búðakirkja","Kirkjufellsfoss e Kirkjufell":"Kirkjufellsfoss","Geysir e Strokkur":"Strokkur","Fjaðrárgljúfur (opzionale)":"Fjaðrárgljúfur","Fjallsárlón (opzionale)":"Fjallsárlón","Seltún (opzionale)":"Seltún geothermal area","Secret Lagoon (Flúðir)":"Secret Lagoon Flúðir","Faro di Grotta (Reykjanesbær)":"Grótta lighthouse Seltjarnarnes","Pub Lemmy":"Lemmy Reykjanesbær","Centro di Reykjavík":"Hallgrímskirkja Reykjavík","Whale watching (Reykjavík)":"Old Harbour Reykjavík whale watching","Visita della città al mattino":"Nyhavn Copenhagen","Diamond Beach":"Diamond Beach Breiðamerkursandur","Laugarás Lagoon":"Laugarás Lagoon Iceland"};
 const enc=encodeURIComponent;
+const FP=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+enc(f)+"?width=700";
+const IMG={"Ytri Tunga":"Harbor seals, Ytri Tunga Beach, Iceland, 20240714 1218 1015.jpg","Búðakirkja (Chiesa Nera)":"Black Church and Mountains 2021-10-04.jpg","Grundarfoss":"Grundarfoss - Septembre 2023 - Pierre FORZINETTI.jpg"};
+const NOPHOTO=["Pub Lemmy"];
 const app=document.getElementById("app"),nav=document.getElementById("nav");
 const yn=v=>v?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`;
 let all="";
@@ -140,9 +143,8 @@ for(const x of days){
  for(const s of x.stops){
   const [wc,bar,nt,src]=s.f, mq=MAP[s.name]||s.name;
   const q=/Copenhagen|Nyhavn/.test(mq)?mq:mq+(/Iceland|Reykjav|Reykjanes|Flúðir|Seltjarn/.test(mq)?"":" Iceland");
-  h+=`<div class="stop"><h3>${s.name}</h3><div class="ph" data-s="${PHOTO[s.name]||s.name}"></div><p>${s.desc}</p>
-  <div class="fac"><span>🚻 Bagno: ${yn(wc)}</span><span>☕ Bar: ${yn(bar)}</span><span class="src">${src?"📖 fonte: Islanda Facile":"ℹ️ stima, non indicato su Islanda Facile"}</span></div>
-  <div class="meta">${nt}</div>
+  h+=`<div class="stop"><h3>${s.name}</h3>${NOPHOTO.includes(s.name)?"":IMG[s.name]?`<div class="ph" data-l="1"><img loading="lazy" alt="${s.name}" src="${FP(IMG[s.name])}"><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:${enc(IMG[s.name])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></div>`:`<div class="ph" data-s="${PHOTO[s.name]||s.name}"></div>`}<p>${s.desc}</p>
+  ${src?`<div class="fac"><span>🚻 Bagno: ${yn(wc)}</span><span>☕ Bar: ${yn(bar)}</span><span class="src">📖 fonte: Islanda Facile</span></div><div class="meta">${nt}</div>`:""}
   <details class="map" data-q="${q}"><summary>🗺️ Mappa</summary><div class="mapbox"></div><a href="https://www.google.com/maps/search/?api=1&query=${enc(q)}" target="_blank" rel="noopener">Apri in Google Maps ↗</a></details></div>`;
  }
  all+=h+"</div></details>";
