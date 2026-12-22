@@ -27,7 +27,17 @@ th{color:var(--mut)}
 .note{background:#422006;border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin:.6rem 0}
 a{color:var(--acc)}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:2rem 1rem}
-</style>
+details.day{background:var(--card);border-radius:14px;margin:.8rem 0;overflow:hidden}
+details.day>summary{cursor:pointer;padding:1rem 1.2rem;list-style:none;display:flex;flex-direction:column}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary::after{content:"▾";position:absolute;right:1.4rem}
+details.day{position:relative}
+.dn{color:var(--mut);font-size:.85rem}.dt{color:var(--acc);font-size:1.2rem;font-weight:600}
+.body{padding:0 1.2rem 1.2rem}
+.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:10px}
+.ph small,.src{color:var(--mut);font-size:.75rem}
+details.map summary{cursor:pointer;color:var(--acc);margin:.4rem 0}
+.mapbox iframe{width:100%;height:300px;border:0;border-radius:10px}</style>
 </head>
 <body>
 <header><h1>🇮🇸 Islanda – Capodanno</h1><div>26 dicembre → 3 gennaio · itinerario day by day</div></header>
@@ -63,18 +73,18 @@ const days=[
  note:"+ Secret Lagoon se si arriva presto",
  sched:[["09:00","Partenza da Borgarnes"],["10:10–12:00","Þingvellir"],["12:55–14:00","Geysir e Strokkur"],["14:00–14:40","Pranzo"],["14:50–15:50","Gullfoss"],["17:30","Arrivo a Hella"]],
  stops:[
- {name:"Þingvellir",desc:"Parco nazionale Patrimonio UNESCO dove si vede la frattura tra placche tettoniche americana ed euroasiatica. Percorsi tra Almannagjá, Lögberg (sito del primo parlamento) e la cascata Öxarárfoss.",f:[true,true,"Centro visitatori con WC e caffetteria; WC anche al parcheggio P1."]},
- {name:"Geysir e Strokkur",desc:"Area geotermica con fumarole e pozze. Strokkur erutta ogni pochi minuti, con getti d'acqua di decine di metri.",f:[true,true,"Geysir Center: ristorante/caffè, negozio e WC (a pagamento)."]},
- {name:"Gullfoss",desc:"Cascata a due salti in una stretta gola del fiume Hvítá; ottima in inverno con il ghiaccio, ma i sentieri possono essere scivolosi.",f:[true,true,"Centro visitatori con WC, ristorante e caffetteria."]}
+ {name:"Þingvellir",desc:"Parco nazionale Patrimonio UNESCO dove si vede la frattura tra placche tettoniche americana ed euroasiatica. Percorsi tra Almannagjá, Lögberg (sito del primo parlamento) e la cascata Öxarárfoss.",f:[true,true,"Il parcheggio con centro visitatori ha i servizi igienici (IF). Caffetteria: stima.",1]},
+ {name:"Geysir e Strokkur",desc:"Area geotermica con fumarole e pozze. Strokkur erutta ogni pochi minuti, con getti d'acqua di decine di metri.",f:[true,true,"Geysir Center: negozio, servizi, caffetteria e ristorante (IF).",1]},
+ {name:"Gullfoss",desc:"Cascata a due salti in una stretta gola del fiume Hvítá; ottima in inverno con il ghiaccio, ma i sentieri possono essere scivolosi.",f:[true,true,"Visitor center gratuito con ristorante/caffetteria, negozio e bagni puliti (IF).",1]}
  ]},
 {n:4,d:"mar 29",t:"Hella → Hvolsvöllur (costa sud)",km:"≈200 km · 3h",hotel:"Hellisholar Cottages · 839,18€ · 1×6p, 1×5p",
  sched:[["09:30","Partenza da Hella"],["10:20–11:05","Seljalandsfoss"],["11:05–11:35","Gljúfrabúi (ramponi)"],["12:15–13:00","Skógafoss"],["13:00–13:30","Pranzo"],["13:45–14:25","Dyrhólaey"],["14:45–15:45","Reynisfjara"],["17:00","Rientro a Hellishólar"]],
  stops:[
- {name:"Seljalandsfoss",desc:"Cascata alta circa 60 m dietro cui in estate si cammina; in inverno il passaggio è di solito chiuso per il ghiaccio.",f:[true,true,"WC a pagamento e piccoli chioschi/caffè al parcheggio (stagionali)."]},
- {name:"Gljúfrabúi",desc:"Cascata nascosta in una fessura nella roccia a pochi passi da Seljalandsfoss; si entra camminando nel torrente o sui massi. Attenzione a ghiaccio e fondo bagnato.",f:[false,false,"Nessun servizio: usa quelli di Seljalandsfoss."]},
- {name:"Skógafoss",desc:"Cascata larga e potente di circa 60 m. Una scalinata sale alla cima per la vista sulla valle, se le condizioni lo permettono.",f:[true,true,"WC al campeggio/parcheggio; ristoro e hotel a Skógar, poco distanti."]},
- {name:"Dyrhólaey",desc:"Promontorio con grande arco di roccia nel mare e ampia vista su costa e spiaggia nera. Da verificare l'accessibilità della strada superiore.",f:[false,false,"Nessun servizio in cima."]},
- {name:"Reynisfjara",desc:"Celebre spiaggia nera con colonne basaltiche, la grotta Hálsanefshellir e i faraglioni Reynisdrangar. Onde improvvise pericolose: restare lontani dall'acqua.",f:[true,true,"WC e ristorante/caffè al parcheggio."]}
+ {name:"Seljalandsfoss",desc:"Cascata alta circa 60 m dietro cui in estate si cammina; in inverno il passaggio è di solito chiuso per il ghiaccio.",f:[true,true,"Parcheggio a pagamento con servizi igienici e un piccolo chiosco per snack e caffè (IF).",1]},
+ {name:"Gljúfrabúi",desc:"Cascata nascosta in una fessura nella roccia a pochi passi da Seljalandsfoss; si entra camminando nel torrente o sui massi. Attenzione a ghiaccio e fondo bagnato.",f:[true,true,"Servizi e chiosco sono quelli del parcheggio, vicino al chiosco (IF).",1]},
+ {name:"Skógafoss",desc:"Cascata larga e potente di circa 60 m. Una scalinata sale alla cima per la vista sulla valle, se le condizioni lo permettono.",f:[true,false,"Servizi igienici nell'area parcheggio; non ci sono bar o centri ristoro (IF).",1]},
+ {name:"Dyrhólaey",desc:"Promontorio con grande arco di roccia nel mare e ampia vista su costa e spiaggia nera. Da verificare l'accessibilità della strada superiore.",f:[true,false,"Bagni a pagamento; non c'è un centro ristoro (IF).",1]},
+ {name:"Reynisfjara",desc:"Celebre spiaggia nera con colonne basaltiche, la grotta Hálsanefshellir e i faraglioni Reynisdrangar. Onde improvvise pericolose: restare lontani dall'acqua.",f:[true,true,"Bagni a pagamento e ristorante nel grande visitor center (IF).",1]}
  ]},
 {n:5,d:"mer 30",t:"Hvolsvöllur → Vík (Jökulsárlón)",km:"230 + 190 km · 5h30",hotel:"Hotel Anna by EJ Hotels · 1089,40€ · 2×4p, 1×3p",
  guide:"Ice Cave Adventure ore 13 con Blue Island (17.600 ISK, ≈160€ a testa)",
@@ -82,27 +92,27 @@ const days=[
  sched:[["07:30","Partenza da Hellishólar"],["10:45–12:00","Diamond Beach"],["12:15–12:45","Pranzo al sacco"],["13:00–15:00","Escursione a Jökulsárlón"],["15:15–17:45","Rientro verso Vík"]],
  stops:[
  {name:"Diamond Beach",desc:"Spiaggia di sabbia nera dove blocchi di ghiaccio staccati dalla laguna si arenano e brillano come diamanti.",f:[true,true,"Nessuno sulla spiaggia, ma WC e caffè al vicino Jökulsárlón (a poche centinaia di metri)."]},
- {name:"Jökulsárlón",desc:"Laguna glaciale piena di iceberg galleggianti, con foche frequenti. Da qui parte l'escursione prenotata alle grotte di ghiaccio.",f:[true,true,"WC e caffè/ristorante al parcheggio (orari ridotti in inverno)."]},
- {name:"Fjaðrárgljúfur (opzionale)",desc:"Canyon profondo e sinuoso di circa 100 m, con sentiero panoramico sul bordo. In inverno può essere ghiacciato.",f:[false,false,"Solo parcheggio."]},
- {name:"Fjallsárlón (opzionale)",desc:"Laguna glaciale più piccola e tranquilla di Jökulsárlón, ai piedi del ghiacciaio.",f:[true,true,"WC e ristorante nel centro visitatori (apertura stagionale)."]}
+ {name:"Jökulsárlón",desc:"Laguna glaciale piena di iceberg galleggianti, con foche frequenti. Da qui parte l'escursione prenotata alle grotte di ghiaccio.",f:[true,true,"Ristorante nel centro visitatori (IF).",1]},
+ {name:"Fjaðrárgljúfur (opzionale)",desc:"Canyon profondo e sinuoso di circa 100 m, con sentiero panoramico sul bordo. In inverno può essere ghiacciato.",f:[true,false,"Piccoli bagni in una struttura in legno vicino al parcheggio, non c'è centro ristoro (IF).",1]},
+ {name:"Fjallsárlón (opzionale)",desc:"Laguna glaciale più piccola e tranquilla di Jökulsárlón, ai piedi del ghiacciaio.",f:[true,true,"Bar con servizi igienici, accessibili solo ai clienti del bar (IF).",1]}
  ]},
 {n:6,d:"gio 31",t:"Vík → Reykjavík (Capodanno)",km:"≈220 km · 3h",hotel:"Igdlo Guesthouse · 976,71€ · 1×4p, 1×3p, 2×2p",
  note:"Seltún (zona geotermica non lontana dalla Blue Lagoon)",
  sched:[["08:30","Partenza da Vík"],["10:00–11:15","Hveragerði e Geothermal Park"],["11:50–12:35","Kerið"],["12:35–13:15","Pranzo leggero"],["14:20","Arrivo a Reykjavík"],["Sera","Capodanno a Reykjavík"]],
  stops:[
  {name:"Hveragerði",desc:"Cittadina costruita su un'area geotermica, con vapore dal terreno e serre alimentate dal calore naturale.",f:[true,true,"Città: bagni e caffè/ristoranti ovunque."]},
- {name:"Kerið",desc:"Cratere vulcanico con laghetto verde-azzurro, circondato da pareti rosse; si può camminare sul bordo e scendere alla riva.",f:[false,false,"Solitamente nessun servizio in inverno (a volte WC/biglietteria stagionali)."]},
+ {name:"Kerið",desc:"Cratere vulcanico con laghetto verde-azzurro, circondato da pareti rosse; si può camminare sul bordo e scendere alla riva.",f:[true,false,"Il biglietto include la sosta al bagno; non c'è cibo in loco (IF).",1]},
  {name:"Seltún (opzionale)",desc:"Area geotermica a Krýsuvík con pozze di fango bollenti e terreno colorato, raggiungibile da passerelle.",f:[true,false,"WC al parcheggio; nessun bar."]}
  ]},
 {n:7,d:"ven 1",t:"Reykjavík – relax",km:"—",hotel:"Igdlo Guesthouse",
  guide:"Secret Lagoon 34€ · Blue Lagoon 95€ · Laugarás 56€",
  note:"Giornata libera: Sky Lagoon o visita della città",
  stops:[
- {name:"Sky Lagoon",desc:"Spa con piscina geotermica a bordo oceano, percorso a più fasi con sauna e bagno freddo.",f:[true,true,"Spogliatoi, bar nella laguna e ristorante."]},
- {name:"Blue Lagoon",desc:"La più celebre laguna geotermica d'Islanda, acque lattiginose ricche di silice in un campo di lava.",f:[true,true,"Spogliatoi, bar in acqua e ristoranti."]},
- {name:"Secret Lagoon (Flúðir)",desc:"Una delle piscine naturali più antiche, con acque calde e un piccolo geyser vicino.",f:[true,false,"Spogliatoi e WC; bar semplice o distributori, ristoro a Flúðir."]},
- {name:"Laugarás Lagoon",desc:"Spa più tranquilla nel sud con piscine geotermiche.",f:[true,true,"Spogliatoi; bar/ristorante sul posto."]},
- {name:"Centro di Reykjavík",desc:"Hallgrímskirkja, Harpa, il lungomare e il Sun Voyager, con tanti caffè e negozi.",f:[true,true,"Servizi ovunque (Harpa e musei hanno WC e caffè)."]}
+ {name:"Sky Lagoon",desc:"Spa con piscina geotermica a bordo oceano, percorso a più fasi con sauna e bagno freddo.",f:[true,true,"Ristorante in loco con cucina islandese (IF).",1]},
+ {name:"Blue Lagoon",desc:"La più celebre laguna geotermica d'Islanda, acque lattiginose ricche di silice in un campo di lava.",f:[true,true,"Ristoranti e negozi in loco (IF).",1]},
+ {name:"Secret Lagoon (Flúðir)",desc:"Una delle piscine naturali più antiche, con acque calde e un piccolo geyser vicino.",f:[true,false,"Biglietto con armadietti, docce e bagni (IF). Bar: non indicato, ristoro a Flúðir (stima).",1]},
+ {name:"Laugarás Lagoon",desc:"Spa più tranquilla nel sud con piscine geotermiche.",f:[true,true,"Bar swim-up in acqua e ristorante Ylja (IF).",1]},
+ {name:"Centro di Reykjavík",desc:"Hallgrímskirkja, Harpa, il lungomare e il Sun Voyager, con tanti caffè e negozi.",f:[true,true,"Bagni puliti all'info point, bar/ristoranti ovunque (IF).",1]}
  ]},
 {n:8,d:"sab 2",t:"Islanda → Copenaghen",km:"Volo",hotel:"CPH Studio Hotel · 665€ · 3×3p, 1×2p",
  guide:"Whale watching ≈100€",
@@ -112,10 +122,15 @@ const days=[
 {n:9,d:"dom 3 gen",t:"Copenaghen → Italia",km:"Volo",hotel:"—",
  stops:[{name:"Visita della città al mattino",desc:"Passeggiata tra Nyhavn, il centro e i canali prima del volo di rientro.",f:[true,true,"Città: bagni e caffè ovunque."]}]}
 ];
+const PHOTO={"Ytri Tunga":"Ytri Tunga seals","Búðakirkja (Chiesa Nera)":"Búðakirkja","Arnarstapi":"Arnarstapi Snæfellsnes","Lóndrangar":"Lóndrangar","Djúpalónssandur":"Djúpalónssandur","Kirkjufellsfoss e Kirkjufell":"Kirkjufell","Grundarfoss":"Grundarfjörður","Þingvellir":"Þingvellir National Park","Geysir e Strokkur":"Geysir","Gullfoss":"Gullfoss","Seljalandsfoss":"Seljalandsfoss","Gljúfrabúi":"Gljúfrabúi","Skógafoss":"Skógafoss","Dyrhólaey":"Dyrhólaey","Reynisfjara":"Reynisfjara","Diamond Beach":"Diamond Beach Iceland","Jökulsárlón":"Jökulsárlón","Fjaðrárgljúfur (opzionale)":"Fjaðrárgljúfur","Fjallsárlón (opzionale)":"Fjallsárlón","Hveragerði":"Hveragerði","Kerið":"Kerið","Seltún (opzionale)":"Krýsuvík Seltún","Sky Lagoon":"Sky Lagoon","Blue Lagoon":"Blue Lagoon Iceland","Secret Lagoon (Flúðir)":"Secret Lagoon Flúðir","Laugarás Lagoon":"Laugarás Lagoon","Centro di Reykjavík":"Reykjavík","Whale watching (Reykjavík)":"whale watching Reykjavík","Visita della città al mattino":"Nyhavn","Faro di Grotta (Reykjanesbær)":"Garðskagi Lighthouse","Pub Lemmy":"Reykjanesbær"};
+const MAP={"Búðakirkja (Chiesa Nera)":"Búðakirkja","Kirkjufellsfoss e Kirkjufell":"Kirkjufellsfoss","Geysir e Strokkur":"Strokkur","Fjaðrárgljúfur (opzionale)":"Fjaðrárgljúfur","Fjallsárlón (opzionale)":"Fjallsárlón","Seltún (opzionale)":"Seltún geothermal area","Secret Lagoon (Flúðir)":"Secret Lagoon Flúðir","Faro di Grotta (Reykjanesbær)":"Grótta lighthouse Seltjarnarnes","Pub Lemmy":"Lemmy Reykjanesbær","Centro di Reykjavík":"Hallgrímskirkja Reykjavík","Whale watching (Reykjavík)":"Old Harbour Reykjavík whale watching","Visita della città al mattino":"Nyhavn Copenhagen","Diamond Beach":"Diamond Beach Breiðamerkursandur","Laugarás Lagoon":"Laugarás Lagoon Iceland"};
+const enc=encodeURIComponent;
 const app=document.getElementById("app"),nav=document.getElementById("nav");
+const yn=v=>v?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`;
+let all="";
 for(const x of days){
- nav.innerHTML+=`<a href="#d${x.n}">Day ${x.n}</a>`;
- let h=`<section class="day" id="d${x.n}"><div class="meta">Day ${x.n} · ${x.d}</div><h2>${x.t}</h2>`;
+ nav.innerHTML+=`<a href="#d${x.n}" data-open="d${x.n}">Day ${x.n}</a>`;
+ let h=`<details class="day" id="d${x.n}"><summary><span class="dn">Day ${x.n} · ${x.d}</span><span class="dt">${x.t}</span></summary><div class="body">`;
  h+=`<div class="meta"><b>Km/ore:</b> ${x.km}</div><div class="meta"><b>Hotel:</b> ${x.hotel}</div>`;
  if(x.lunch)h+=`<div class="meta"><b>Pranzo:</b> ${x.lunch}</div>`;
  if(x.guide)h+=`<div class="meta"><b>Attività:</b> ${x.guide}</div>`;
@@ -123,11 +138,34 @@ for(const x of days){
  if(x.note)h+=`<div class="note">💡 ${x.note}</div>`;
  if(x.sched)h+=`<table><tr><th>Orario</th><th>Attività</th></tr>${x.sched.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
  for(const s of x.stops){
-  const [wc,bar,nt]=s.f;
-  h+=`<div class="stop"><h3>${s.name}</h3><p>${s.desc}</p><div class="fac"><span>🚻 Bagno: ${wc?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`}</span><span>☕ Bar: ${bar?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`}</span></div><div class="meta">${nt}</div></div>`;
+  const [wc,bar,nt,src]=s.f, mq=MAP[s.name]||s.name;
+  const q=/Copenhagen|Nyhavn/.test(mq)?mq:mq+(/Iceland|Reykjav|Reykjanes|Flúðir|Seltjarn/.test(mq)?"":" Iceland");
+  h+=`<div class="stop"><h3>${s.name}</h3><div class="ph" data-s="${PHOTO[s.name]||s.name}"></div><p>${s.desc}</p>
+  <div class="fac"><span>🚻 Bagno: ${yn(wc)}</span><span>☕ Bar: ${yn(bar)}</span><span class="src">${src?"📖 fonte: Islanda Facile":"ℹ️ stima, non indicato su Islanda Facile"}</span></div>
+  <div class="meta">${nt}</div>
+  <details class="map" data-q="${q}"><summary>🗺️ Mappa</summary><div class="mapbox"></div><a href="https://www.google.com/maps/search/?api=1&query=${enc(q)}" target="_blank" rel="noopener">Apri in Google Maps ↗</a></details></div>`;
  }
- app.innerHTML+=h+"</section>";
+ all+=h+"</div></details>";
 }
-</script>
+app.innerHTML=all;
+// mappa caricata solo all'apertura
+document.addEventListener("toggle",e=>{
+ const d=e.target;
+ if(d.classList&&d.classList.contains("map")&&d.open&&!d.dataset.l){d.dataset.l=1;d.querySelector(".mapbox").innerHTML=`<iframe loading="lazy" src="https://www.google.com/maps?q=${enc(d.dataset.q)}&output=embed" allowfullscreen></iframe>`}
+ if(d.classList&&d.classList.contains("day")&&d.open)loadPhotos(d);
+},true);
+nav.addEventListener("click",e=>{const a=e.target.closest("a");if(a){const d=document.getElementById(a.dataset.open);d.open=true}});
+// foto da Wikipedia (thumbnail della pagina), caricate quando il giorno viene aperto
+async function loadPhotos(day){
+ for(const el of day.querySelectorAll(".ph:not([data-l])")){
+  el.dataset.l=1;
+  try{
+   const u="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=700&format=json&origin=*&gsrsearch="+enc(el.dataset.s);
+   const j=await (await fetch(u)).json(), pg=Object.values(j.query.pages)[0];
+   if(pg.thumbnail)el.innerHTML=`<img loading="lazy" alt="${el.dataset.s}" src="${pg.thumbnail.source}"><small>Foto: <a href="https://en.wikipedia.org/wiki/${enc(pg.title)}" target="_blank" rel="noopener">Wikipedia/Commons</a></small>`;
+  }catch(e){}
+ }
+}
+if(location.hash){const d=document.querySelector(location.hash);if(d&&d.tagName==="DETAILS")d.open=true}</script>
 </body>
 </html>
