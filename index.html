@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islanda 26 dic – 3 gen · Itinerario</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--acc:#38bdf8;--txt:#e2e8f0;--mut:#94a3b8;--ok:#4ade80;--no:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+header{padding:2rem 1rem;text-align:center;background:linear-gradient(135deg,#0c4a6e,#1e1b4b)}
+h1{margin:0 0 .3rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.8rem;position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
+main{max-width:900px;margin:auto;padding:1rem}
+.day{background:var(--card);border-radius:14px;padding:1.2rem;margin:1.5rem 0}
+.day h2{margin:.2rem 0;color:var(--acc)}
+.meta{color:var(--mut);font-size:.9rem;margin:.2rem 0}
+.meta b{color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+td,th{padding:.35rem .5rem;border-bottom:1px solid #334155;text-align:left;vertical-align:top}
+th{color:var(--mut)}
+.stop{border-left:3px solid var(--acc);padding:.2rem .9rem;margin:1rem 0}
+.stop h3{margin:0}
+.fac span{display:inline-block;margin:.2rem .4rem .2rem 0;padding:.1rem .6rem;border-radius:6px;font-size:.8rem;background:#0f172a}
+.y{color:var(--ok)}.n{color:var(--no)}
+.note{background:#422006;border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin:.6rem 0}
+a{color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:2rem 1rem}
+</style>
+</head>
+<body>
+<header><h1>🇮🇸 Islanda – Capodanno</h1><div>26 dicembre → 3 gennaio · itinerario day by day</div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>
+Descrizioni sintetiche e riscritte; per approfondimenti vedi <a href="https://www.islandafacile.it" target="_blank" rel="noopener">islandafacile.it</a>.<br>
+Info su bagni/bar basate su conoscenza generale: in inverno molti servizi sono chiusi o a orario ridotto, verifica prima di partire.
+</footer>
+<script>
+const Y="✅", N="❌";
+// f = [bagno, bar/ristoro, nota]
+const days=[
+{n:1,d:"sab 26",t:"Italia → Islanda",km:"Arrivo 17:20",hotel:"Guesthouse Pavi · 617€ · 1×4p, 4×2p",
+ extra:["Cena a Reykjanesbær","Pub Lemmy dopo cena: birre e musica live"],
+ stops:[
+ {name:"Faro di Grotta (Reykjanesbær)",desc:"Piccolo faro sulla penisola di Reykjanes, in una zona costiera battuta dal vento. Buon posto per un primo assaggio del paesaggio islandese e, con il cielo sgombro, per cercare le aurore.",f:[false,false,"Nessun servizio sul posto: usa quelli in città (Reykjanesbær)."]},
+ {name:"Pub Lemmy",desc:"Locale del centro con birre locali e musica dal vivo, ideale per la prima serata.",f:[true,true,"È un pub: bagni e bar presenti."]}
+ ]},
+{n:2,d:"dom 27",t:"Reykjavík → Borgarnes",km:"≈157 km · 2h di guida, TOT 5h30 con spostamenti",hotel:"Englendingavík Homestay · 619,16€ · 1×9p, 1×2p",
+ lunch:"Panini al sacco",
+ sched:[["08:15","Partenza da Reykjavík"],["10:30","Ytri Tunga (30 min)"],["11:25","Búðakirkja (25 min)"],["12:10","Arnarstapi (50 min)"],["13:15","Lóndrangar (20 min)"],["13:50","Djúpalónssandur (45 min)"],["15:40","Kirkjufellsfoss e Kirkjufell (35 min)"],["16:25","Grundarfoss (20–25 min, ramponi)"],["18:00–18:30","Arrivo a Borgarnes"]],
+ stops:[
+ {name:"Ytri Tunga",desc:"Spiaggia di sabbia dorata e rocce sulla penisola di Snæfellsnes, famosa perché vi riposa una colonia di foche, osservabile da distanza rispettosa.",f:[false,false,"Solo parcheggio. Porta panini e ricordati di non disturbare le foche."]},
+ {name:"Búðakirkja (Chiesa Nera)",desc:"Chiesetta in legno nero isolata in un campo di lava, con montagne sullo sfondo: una delle foto più iconiche di Snæfellsnes.",f:[false,false,"Nessun servizio alla chiesa; l'Hotel Búðir poco distante ha ristorante e bar."]},
+ {name:"Arnarstapi",desc:"Villaggio di pescatori con scogliere di basalto, l'arco naturale Gatklettur e un sentiero panoramico verso Hellnar. Qui sorge anche la statua di Bárður Snæfellsás.",f:[true,true,"WC al porticciolo e caffè/ristoranti in zona (orari ridotti in inverno)."]},
+ {name:"Lóndrangar",desc:"Due imponenti faraglioni di basalto, resti di un antico camino vulcanico, visibili da un belvedere sulla costa.",f:[false,false,"Nessun servizio qui; WC nel vicino centro visite Malarrif (stagionale)."]},
+ {name:"Djúpalónssandur",desc:"Spiaggia di ciottoli neri lisci circondata da lava, con i resti arrugginiti di un peschereccio naufragato e le storiche pietre di forza dei pescatori.",f:[true,false,"WC al parcheggio (a volte stagionale). Nessun bar."]},
+ {name:"Kirkjufellsfoss e Kirkjufell",desc:"Piccola cascata scenografica con di fronte la montagna a forma di cappello, tra i luoghi più fotografati d'Islanda.",f:[false,false,"Solo parcheggio; bar e benzinaio a Grundarfjörður, pochi minuti."]},
+ {name:"Grundarfoss",desc:"Cascata più appartata vicino a Grundarfjörður; in inverno il sentiero può essere ghiacciato, servono ramponi.",f:[false,false,"Nessun servizio; vedi Grundarfjörður."]}
+ ]},
+{n:3,d:"lun 28",t:"Borgarnes → Hella (Circolo d'Oro)",km:"≈230 km · 4h",hotel:"Áshamrar · 758,06€ · 1×6p, 1×3p, 1×2p",
+ note:"+ Secret Lagoon se si arriva presto",
+ sched:[["09:00","Partenza da Borgarnes"],["10:10–12:00","Þingvellir"],["12:55–14:00","Geysir e Strokkur"],["14:00–14:40","Pranzo"],["14:50–15:50","Gullfoss"],["17:30","Arrivo a Hella"]],
+ stops:[
+ {name:"Þingvellir",desc:"Parco nazionale Patrimonio UNESCO dove si vede la frattura tra placche tettoniche americana ed euroasiatica. Percorsi tra Almannagjá, Lögberg (sito del primo parlamento) e la cascata Öxarárfoss.",f:[true,true,"Centro visitatori con WC e caffetteria; WC anche al parcheggio P1."]},
+ {name:"Geysir e Strokkur",desc:"Area geotermica con fumarole e pozze. Strokkur erutta ogni pochi minuti, con getti d'acqua di decine di metri.",f:[true,true,"Geysir Center: ristorante/caffè, negozio e WC (a pagamento)."]},
+ {name:"Gullfoss",desc:"Cascata a due salti in una stretta gola del fiume Hvítá; ottima in inverno con il ghiaccio, ma i sentieri possono essere scivolosi.",f:[true,true,"Centro visitatori con WC, ristorante e caffetteria."]}
+ ]},
+{n:4,d:"mar 29",t:"Hella → Hvolsvöllur (costa sud)",km:"≈200 km · 3h",hotel:"Hellisholar Cottages · 839,18€ · 1×6p, 1×5p",
+ sched:[["09:30","Partenza da Hella"],["10:20–11:05","Seljalandsfoss"],["11:05–11:35","Gljúfrabúi (ramponi)"],["12:15–13:00","Skógafoss"],["13:00–13:30","Pranzo"],["13:45–14:25","Dyrhólaey"],["14:45–15:45","Reynisfjara"],["17:00","Rientro a Hellishólar"]],
+ stops:[
+ {name:"Seljalandsfoss",desc:"Cascata alta circa 60 m dietro cui in estate si cammina; in inverno il passaggio è di solito chiuso per il ghiaccio.",f:[true,true,"WC a pagamento e piccoli chioschi/caffè al parcheggio (stagionali)."]},
+ {name:"Gljúfrabúi",desc:"Cascata nascosta in una fessura nella roccia a pochi passi da Seljalandsfoss; si entra camminando nel torrente o sui massi. Attenzione a ghiaccio e fondo bagnato.",f:[false,false,"Nessun servizio: usa quelli di Seljalandsfoss."]},
+ {name:"Skógafoss",desc:"Cascata larga e potente di circa 60 m. Una scalinata sale alla cima per la vista sulla valle, se le condizioni lo permettono.",f:[true,true,"WC al campeggio/parcheggio; ristoro e hotel a Skógar, poco distanti."]},
+ {name:"Dyrhólaey",desc:"Promontorio con grande arco di roccia nel mare e ampia vista su costa e spiaggia nera. Da verificare l'accessibilità della strada superiore.",f:[false,false,"Nessun servizio in cima."]},
+ {name:"Reynisfjara",desc:"Celebre spiaggia nera con colonne basaltiche, la grotta Hálsanefshellir e i faraglioni Reynisdrangar. Onde improvvise pericolose: restare lontani dall'acqua.",f:[true,true,"WC e ristorante/caffè al parcheggio."]}
+ ]},
+{n:5,d:"mer 30",t:"Hvolsvöllur → Vík (Jökulsárlón)",km:"230 + 190 km · 5h30",hotel:"Hotel Anna by EJ Hotels · 1089,40€ · 2×4p, 1×3p",
+ guide:"Ice Cave Adventure ore 13 con Blue Island (17.600 ISK, ≈160€ a testa)",
+ note:"Se si riesce: Fjaðrárgljúfur (ramponi), plane wreck, ghiacciaio Fjallsárlón",
+ sched:[["07:30","Partenza da Hellishólar"],["10:45–12:00","Diamond Beach"],["12:15–12:45","Pranzo al sacco"],["13:00–15:00","Escursione a Jökulsárlón"],["15:15–17:45","Rientro verso Vík"]],
+ stops:[
+ {name:"Diamond Beach",desc:"Spiaggia di sabbia nera dove blocchi di ghiaccio staccati dalla laguna si arenano e brillano come diamanti.",f:[true,true,"Nessuno sulla spiaggia, ma WC e caffè al vicino Jökulsárlón (a poche centinaia di metri)."]},
+ {name:"Jökulsárlón",desc:"Laguna glaciale piena di iceberg galleggianti, con foche frequenti. Da qui parte l'escursione prenotata alle grotte di ghiaccio.",f:[true,true,"WC e caffè/ristorante al parcheggio (orari ridotti in inverno)."]},
+ {name:"Fjaðrárgljúfur (opzionale)",desc:"Canyon profondo e sinuoso di circa 100 m, con sentiero panoramico sul bordo. In inverno può essere ghiacciato.",f:[false,false,"Solo parcheggio."]},
+ {name:"Fjallsárlón (opzionale)",desc:"Laguna glaciale più piccola e tranquilla di Jökulsárlón, ai piedi del ghiacciaio.",f:[true,true,"WC e ristorante nel centro visitatori (apertura stagionale)."]}
+ ]},
+{n:6,d:"gio 31",t:"Vík → Reykjavík (Capodanno)",km:"≈220 km · 3h",hotel:"Igdlo Guesthouse · 976,71€ · 1×4p, 1×3p, 2×2p",
+ note:"Seltún (zona geotermica non lontana dalla Blue Lagoon)",
+ sched:[["08:30","Partenza da Vík"],["10:00–11:15","Hveragerði e Geothermal Park"],["11:50–12:35","Kerið"],["12:35–13:15","Pranzo leggero"],["14:20","Arrivo a Reykjavík"],["Sera","Capodanno a Reykjavík"]],
+ stops:[
+ {name:"Hveragerði",desc:"Cittadina costruita su un'area geotermica, con vapore dal terreno e serre alimentate dal calore naturale.",f:[true,true,"Città: bagni e caffè/ristoranti ovunque."]},
+ {name:"Kerið",desc:"Cratere vulcanico con laghetto verde-azzurro, circondato da pareti rosse; si può camminare sul bordo e scendere alla riva.",f:[false,false,"Solitamente nessun servizio in inverno (a volte WC/biglietteria stagionali)."]},
+ {name:"Seltún (opzionale)",desc:"Area geotermica a Krýsuvík con pozze di fango bollenti e terreno colorato, raggiungibile da passerelle.",f:[true,false,"WC al parcheggio; nessun bar."]}
+ ]},
+{n:7,d:"ven 1",t:"Reykjavík – relax",km:"—",hotel:"Igdlo Guesthouse",
+ guide:"Secret Lagoon 34€ · Blue Lagoon 95€ · Laugarás 56€",
+ note:"Giornata libera: Sky Lagoon o visita della città",
+ stops:[
+ {name:"Sky Lagoon",desc:"Spa con piscina geotermica a bordo oceano, percorso a più fasi con sauna e bagno freddo.",f:[true,true,"Spogliatoi, bar nella laguna e ristorante."]},
+ {name:"Blue Lagoon",desc:"La più celebre laguna geotermica d'Islanda, acque lattiginose ricche di silice in un campo di lava.",f:[true,true,"Spogliatoi, bar in acqua e ristoranti."]},
+ {name:"Secret Lagoon (Flúðir)",desc:"Una delle piscine naturali più antiche, con acque calde e un piccolo geyser vicino.",f:[true,false,"Spogliatoi e WC; bar semplice o distributori, ristoro a Flúðir."]},
+ {name:"Laugarás Lagoon",desc:"Spa più tranquilla nel sud con piscine geotermiche.",f:[true,true,"Spogliatoi; bar/ristorante sul posto."]},
+ {name:"Centro di Reykjavík",desc:"Hallgrímskirkja, Harpa, il lungomare e il Sun Voyager, con tanti caffè e negozi.",f:[true,true,"Servizi ovunque (Harpa e musei hanno WC e caffè)."]}
+ ]},
+{n:8,d:"sab 2",t:"Islanda → Copenaghen",km:"Volo",hotel:"CPH Studio Hotel · 665€ · 3×3p, 1×2p",
+ guide:"Whale watching ≈100€",
+ stops:[
+ {name:"Whale watching (Reykjavík)",desc:"Uscita in barca dal Vecchio Porto per avvistare balene minke, delfini e talvolta orche o megattere; in inverno le uscite sono più limitate.",f:[true,true,"Biglietteria al porto con WC; caffè a bordo/area porto. Vestirsi caldo."]}
+ ]},
+{n:9,d:"dom 3 gen",t:"Copenaghen → Italia",km:"Volo",hotel:"—",
+ stops:[{name:"Visita della città al mattino",desc:"Passeggiata tra Nyhavn, il centro e i canali prima del volo di rientro.",f:[true,true,"Città: bagni e caffè ovunque."]}]}
+];
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+for(const x of days){
+ nav.innerHTML+=`<a href="#d${x.n}">Day ${x.n}</a>`;
+ let h=`<section class="day" id="d${x.n}"><div class="meta">Day ${x.n} · ${x.d}</div><h2>${x.t}</h2>`;
+ h+=`<div class="meta"><b>Km/ore:</b> ${x.km}</div><div class="meta"><b>Hotel:</b> ${x.hotel}</div>`;
+ if(x.lunch)h+=`<div class="meta"><b>Pranzo:</b> ${x.lunch}</div>`;
+ if(x.guide)h+=`<div class="meta"><b>Attività:</b> ${x.guide}</div>`;
+ if(x.extra)h+=`<div class="meta">${x.extra.join(" · ")}</div>`;
+ if(x.note)h+=`<div class="note">💡 ${x.note}</div>`;
+ if(x.sched)h+=`<table><tr><th>Orario</th><th>Attività</th></tr>${x.sched.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
+ for(const s of x.stops){
+  const [wc,bar,nt]=s.f;
+  h+=`<div class="stop"><h3>${s.name}</h3><p>${s.desc}</p><div class="fac"><span>🚻 Bagno: ${wc?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`}</span><span>☕ Bar: ${bar?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`}</span></div><div class="meta">${nt}</div></div>`;
+ }
+ app.innerHTML+=h+"</section>";
+}
+</script>
+</body>
+</html>
