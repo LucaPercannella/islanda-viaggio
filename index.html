@@ -45,7 +45,7 @@ details.map summary{cursor:pointer;color:var(--acc);margin:.4rem 0}
 <main id="app"></main>
 <footer>
 Descrizioni sintetiche e riscritte; per approfondimenti vedi <a href="https://www.islandafacile.it" target="_blank" rel="noopener">islandafacile.it</a>.<br>
-Info su bagni/bar basate su conoscenza generale: in inverno molti servizi sono chiusi o a orario ridotto, verifica prima di partire.
+Bagni/bar: dove indicato "fonte: Islanda Facile" i dati arrivano da lì, altrimenti sono stime. Foto da Wikipedia/Wikimedia Commons. In inverno molti servizi sono chiusi o a orario ridotto, verifica prima di partire.
 </footer>
 <script>
 const Y="✅", N="❌";
@@ -162,7 +162,8 @@ async function loadPhotos(day){
   try{
    const u="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=700&format=json&origin=*&gsrsearch="+enc(el.dataset.s);
    const j=await (await fetch(u)).json(), pg=Object.values(j.query.pages)[0];
-   if(pg.thumbnail)el.innerHTML=`<img loading="lazy" alt="${el.dataset.s}" src="${pg.thumbnail.source}"><small>Foto: <a href="https://en.wikipedia.org/wiki/${enc(pg.title)}" target="_blank" rel="noopener">Wikipedia/Commons</a></small>`;
+   if(!pg.thumbnail){const cj=await (await fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=700&format=json&origin=*&gsrsearch="+enc(el.dataset.s))).json(),cp=Object.values(cj.query.pages)[0];if(cp.imageinfo)pg={title:"",thumbnail:{source:cp.imageinfo[0].thumburl},c:cp.title}}
+   if(pg.thumbnail)el.innerHTML=`<img loading="lazy" alt="${el.dataset.s}" src="${pg.thumbnail.source}"><small>Foto: <a href="${pg.c?"https://commons.wikimedia.org/wiki/"+enc(pg.c):"https://en.wikipedia.org/wiki/"+enc(pg.title)}" target="_blank" rel="noopener">Wikipedia/Commons</a></small>`;
   }catch(e){}
  }
 }
