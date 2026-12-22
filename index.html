@@ -10,7 +10,7 @@
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
 header{padding:2rem 1rem;text-align:center;background:linear-gradient(135deg,#0c4a6e,#1e1b4b)}
 h1{margin:0 0 .3rem}
-nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.8rem;position:sticky;top:0;background:var(--bg);z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.8rem;position:sticky;top:0;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);z-index:5;margin-top:1rem}
 nav a{color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
 main{max-width:900px;margin:auto;padding:1rem}
 .day{background:var(--card);border-radius:14px;padding:1.2rem;margin:1.5rem 0}
@@ -28,7 +28,10 @@ th{color:var(--mut)}
 a{color:var(--acc)}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:2rem 1rem}
 details.day{background:var(--card);border-radius:14px;margin:.8rem 0;overflow:hidden}
-details.day>summary{cursor:pointer;padding:1rem 1.2rem;list-style:none;display:flex;flex-direction:column}
+details.day>summary{cursor:pointer;padding:1rem 3rem 1rem 1.2rem;list-style:none;display:flex;flex-direction:column;transition:background .2s}
+details.day>summary:hover{background:#273449}
+details.day[open]>summary{border-bottom:1px solid #334155;margin-bottom:1rem}
+.chips{margin-top:.4rem}.chips i{display:inline-block;font-style:normal;font-size:.72rem;color:var(--mut);background:#0f172a;border-radius:999px;padding:.1rem .6rem;margin:.1rem .25rem .1rem 0}
 details.day>summary::-webkit-details-marker{display:none}
 details.day>summary::after{content:"▾";position:absolute;right:1.4rem}
 details.day{position:relative}
@@ -133,7 +136,7 @@ const yn=v=>v?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`;
 let all="";
 for(const x of days){
  nav.innerHTML+=`<a href="#d${x.n}" data-open="d${x.n}">Day ${x.n}</a>`;
- let h=`<details class="day" id="d${x.n}"><summary><span class="dn">Day ${x.n} · ${x.d}</span><span class="dt">${x.t}</span></summary><div class="body">`;
+ let h=`<details class="day" id="d${x.n}"><summary><span class="dn">Day ${x.n} · ${x.d}</span><span class="dt">${x.t}</span><span class="chips">${x.stops.slice(0,5).map(s=>`<i>${s.name.replace(/ \(.*\)/,"")}</i>`).join("")}${x.stops.length>5?`<i>+${x.stops.length-5}</i>`:""}</span></summary><div class="body">`;
  h+=`<div class="meta"><b>Km/ore:</b> ${x.km}</div><div class="meta"><b>Hotel:</b> ${x.hotel}</div>`;
  if(x.lunch)h+=`<div class="meta"><b>Pranzo:</b> ${x.lunch}</div>`;
  if(x.guide)h+=`<div class="meta"><b>Attività:</b> ${x.guide}</div>`;
