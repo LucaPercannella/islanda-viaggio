@@ -24,6 +24,22 @@ h1{margin:.5rem 0 1.2rem}
 <a class="card" href="https://www.vedur.is/en/" target="_blank" rel="noopener"><b>🌦️ Meteo</b><span>Previsioni dell'Istituto meteorologico islandese (vedur.is)</span></a>
 <a class="card" href="https://umferdin.is/en" target="_blank" rel="noopener"><b>🛣️ Strade</b><span>Condizioni delle strade e chiusure (umferdin.is)</span></a>
 <a class="card" href="https://www.babaviaggia.com/i-supermercati-in-islanda-come-mangiare-bene-e-salvare-il-budget/" target="_blank" rel="noopener"><b>🛒 Supermercati</b><span>Le catene di supermercati in Islanda (babaviaggia.com)</span></a>
+<h2>🍽️ Ristoranti a Reykjavík</h2>
+<div class="rest" id="rest"></div>
+<script>
+const R=[
+["Icelandic Street Food","Zuppe di agnello, pesce e pomodoro servite nelle pagnotte, 3500 ISK. Refill gratuito delle zuppe di pomodoro e agnello e waffle illimitati inclusi nel prezzo. Niente prenotazioni per gruppi sotto le 20 persone, ma ci sono molti tavoli al piano di sopra e l'attesa è quasi nulla. Ottimo rapporto qualità-prezzo, apprezzato dal gruppo.","Icelandic Street Food Reykjavik"],
+["Saegreifinn","Ristorante spartano vicino al porto, ottimi spiedini di pesce e di gamberetti. Circa 30-40€.","Saegreifinn Reykjavik"],
+["Reykjavik Kitchen","Circa 50€.","Reykjavik Kitchen"],
+["Harry's Seafood and Grill","Circa 50€ per un piatto principale, acqua del rubinetto.","Harry's Seafood and Grill Reykjavik"],
+["Íslenski Barinn – The Icelandic Bar","Circa 37€. Piatti tipici a prezzi normali per il posto. Difficile sedersi tutti a un unico tavolo. Cucina islandese: squalo, balena, pulcinella di mare e hamburger di renna.","Íslenski Barinn Reykjavik"]
+];
+const el=document.getElementById("rest");
+R.forEach(([n,d,q])=>{const e=encodeURIComponent(q);
+el.insertAdjacentHTML("beforeend",`<div class="card"><b>${n}</b><span>${d}</span><details class="mp"><summary>🗺️ Mappa</summary><div class="mb" data-q="${e}"></div></details><a href="https://www.google.com/maps/search/?api=1&query=${e}" target="_blank" rel="noopener">Apri in Google Maps</a></div>`)});
+document.querySelectorAll("details.mp").forEach(d=>d.addEventListener("toggle",()=>{const b=d.querySelector(".mb");if(d.open&&!b.firstChild)b.innerHTML=`<iframe loading="lazy" src="https://www.google.com/maps?q=${b.dataset.q}&output=embed"></iframe>`}));
+</script>
+<style>.rest .card{cursor:default}.rest .card span{display:block;margin:.3rem 0}.mp summary{cursor:pointer;color:var(--acc);margin:.4rem 0}.mb iframe{width:100%;height:260px;border:0;border-radius:10px}h2{margin-top:2rem}</style>
 </main>
 </body>
 </html>
