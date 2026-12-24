@@ -152,6 +152,7 @@ const enc=encodeURIComponent;
 const FP=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+enc(f)+"?width=700";
 const IMG={"Ytri Tunga":"Harbor seals, Ytri Tunga Beach, Iceland, 20240714 1218 1015.jpg","Búðakirkja (Chiesa Nera)":"Black Church and Mountains 2021-10-04.jpg","Blue Lagoon":"BlueLagoon Noface.jpg","Sky Lagoon":"Sky Lagoon Exterior.jpg","Grundarfoss":"Grundarfoss - Septembre 2023 - Pierre FORZINETTI.jpg"};
 const NOPHOTO=["Pub Lemmy","Secret Lagoon (Flúðir)","Laugarás Lagoon"];
+const HQ={1:"Guesthouse Pavi Reykjanesbær Iceland",2:"Englendingavík Homestay Borgarnes Iceland",3:"Áshamrar Hella Iceland",4:"Hellishólar Cottages Iceland",5:"Hotel Anna by EJ Hotels Vík Iceland",6:"Igdlo Guesthouse Reykjavík Iceland",7:"Igdlo Guesthouse Reykjavík Iceland",8:"CPH Studio Hotel Copenhagen"};
 const app=document.getElementById("app"),nav=document.getElementById("nav");
 const yn=v=>v?`<b class=y>${Y}</b>`:`<b class=n>${N}</b>`;
 let all="";
@@ -171,6 +172,7 @@ for(const x of days){
   ${src?`<div class="fac"><span>🚻 Bagno: ${yn(wc)}</span><span>☕ Bar: ${yn(bar)}</span><span class="src">📖 fonte: Islanda Facile</span></div><div class="meta">${nt}</div>`:""}
   <details class="map" data-q="${q}"><summary>🗺️ Mappa</summary><div class="mapbox"></div><a href="https://www.google.com/maps/search/?api=1&query=${enc(q)}" target="_blank" rel="noopener">Apri in Google Maps ↗</a></details></div>`;
  }
+ if(HQ[x.n]){const aq=HQ[x.n];h+=`<div class="stop"><h3>🛏️ Alloggio</h3><p>${x.hotel}</p><details class="map" data-q="${aq}"><summary>🗺️ Mappa</summary><div class="mapbox"></div><a href="https://www.google.com/maps/search/?api=1&query=${enc(aq)}" target="_blank" rel="noopener">Apri in Google Maps ↗</a></details></div>`}
  all+=h+"</div></details>";
 }
 app.innerHTML=all;
