@@ -23,8 +23,8 @@ h1{margin:.5rem 0 1.2rem}
 <h1>Link utili</h1>
 <a class="card" href="https://www.vedur.is/en/" target="_blank" rel="noopener"><b>🌦️ Meteo</b><span>Previsioni dell'Istituto meteorologico islandese (vedur.is)</span></a>
 <a class="card" href="https://umferdin.is/en" target="_blank" rel="noopener"><b>🛣️ Strade</b><span>Condizioni delle strade e chiusure (umferdin.is)</span></a>
-<a class="card" href="docs/icelandic-transport.pdf" download><b>📄 Icelandic Transport Authority (PDF)</b><span>Lettera di Viaggi nel Mondo ed email dell'Icelandic Transport Authority: nessun permesso speciale senza trasporto commerciale. Scarica il PDF.</span></a>
-<a class="card" href="docs/lettera-coordinatore.pdf" download><b>📄 Lettera al coordinatore (PDF)</b><span>Indicazioni per eventuali controlli della polizia sul car sharing. Scarica il PDF.</span></a>
+<h2>📄 Documenti</h2>
+<div id="docs"></div>
 <a class="card" href="https://www.babaviaggia.com/i-supermercati-in-islanda-come-mangiare-bene-e-salvare-il-budget/" target="_blank" rel="noopener"><b>🛒 Supermercati</b><span>Le catene di supermercati in Islanda (babaviaggia.com)</span></a>
 <h2>🍽️ Ristoranti a Reykjavík</h2>
 <div class="rest" id="rest"></div>
@@ -42,6 +42,12 @@ el.insertAdjacentHTML("beforeend",`<div class="card"><b>${n}</b><span>${d}</span
 document.querySelectorAll("details.mp").forEach(d=>d.addEventListener("toggle",()=>{const b=d.querySelector(".mb");if(d.open&&!b.firstChild)b.innerHTML=`<iframe loading="lazy" src="https://www.google.com/maps?q=${b.dataset.q}&output=embed"></iframe>`}));
 </script>
 <style>.rest .card{cursor:default}.rest .card span{display:block;margin:.3rem 0}.mp summary{cursor:pointer;color:var(--acc);margin:.4rem 0}.mb iframe{width:100%;height:260px;border:0;border-radius:10px}h2{margin-top:2rem}</style>
-</main>
+<script>
+const D=[["Lettera al coordinatore","Indicazioni per eventuali controlli della polizia sul car sharing.","docs/lettera-coordinatore.pdf"],["Icelandic Transport Authority","Lettera di Viaggi nel Mondo ed email dell'Icelandic Transport Authority: nessun permesso speciale senza trasporto commerciale.","docs/icelandic-transport.pdf"]];
+const dc=document.getElementById("docs");
+D.forEach(([n,d,f])=>dc.insertAdjacentHTML("beforeend",`<div class="card"><b>${n}</b><span>${d}</span><details class="pdf"><summary>👁️ Visualizza</summary><div class="pb" data-f="${f}"></div></details><a class="dl" href="${f}" download>⬇️ Scarica il PDF</a> · <a href="${f}" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a></div>`));
+document.querySelectorAll("details.pdf").forEach(x=>x.addEventListener("toggle",()=>{const b=x.querySelector(".pb");if(x.open&&!b.firstChild)b.innerHTML=`<iframe src="${b.dataset.f}#view=FitH" title="PDF"></iframe>`}));
+</script>
+<style>.pdf summary{cursor:pointer;color:var(--acc);margin:.4rem 0}.pb iframe{width:100%;height:560px;border:0;border-radius:10px;background:#fff}#docs .card{cursor:default}#docs .card span{display:block;margin:.3rem 0}</style></main>
 </body>
 </html>
